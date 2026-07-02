@@ -1,0 +1,27 @@
+# <type>(<scope>): <subject>
+#
+# type (必选):
+#   feat     — 新功能
+#   fix      — 修复
+#   docs     — 文档
+#   style    — 代码风格（不影响逻辑）
+#   refactor — 重构
+#   perf     — 性能优化
+#   test     — 测试
+#   build    — 构建系统或外部依赖
+#   ci       — CI 配置
+#   chore    — 杂项
+#   revert   — 回滚
+#
+# scope (可选): 影响范围，如 cli, config, proxy
+# subject (必选): 不超 50 字符，祈使句式，不用句号
+#
+# 示例:
+#   feat(cli): add number-based menu selection
+#   fix(config): fix backup filename timestamp format
+#   ci: update actions to Node 24
+#   refactor(proxy): extract generic menuSelect helper
+#
+# body (可选): 说明做了什么和为什么，每行不超 72 字符
+#
+# footer (可选): 关联 issue，如 Closes #123

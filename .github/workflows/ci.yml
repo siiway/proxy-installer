@@ -7,6 +7,24 @@ on:
     branches: [main]
 
 jobs:
+  commit-lint:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 验证提交信息遵循 SiiWay Git 规范
+        run: |
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?: .+$'
+          git log --format=%s "${{ github.event.pull_request.base.sha }}..HEAD" | while read -r msg; do
+            if ! echo "$msg" | grep -qE "$pattern"; then
+              echo "格式错误: $msg"
+              echo "提交信息须符合 SiiWay 规范: https://siiway.org/zh/dev/git"
+              exit 1
+            fi
+          done
+
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -15,7 +33,7 @@ jobs:
         with:
           go-version: stable
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v6
+        uses: golangci/golangci-lint-action@v7
         with:
           version: latest
 
@@ -36,16 +54,22 @@ jobs:
         with:
           go-version: stable
       - run: go build ./...
+      - name: Build binary
+        run: go build -o dist/proxy-installer ./cmd/proxy-installer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proxy-installer-linux-amd64
+          path: dist/proxy-installer
 
   nix:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: cachix/install-nix-action@v30
+      - uses: cachix/install-nix-action@v31
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Cachix cache
-        uses: cachix/cachix-action@v15
+        uses: cachix/cachix-action@v17
         continue-on-error: true
         with:
           name: siiway

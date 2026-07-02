@@ -41,6 +41,8 @@ nix fmt                              # 格式化 .nix 文件
 - **配置**：mihomo 配置（YAML）通过 `internal/config/` 生成，非用户直接编辑
 - **服务管理**：支持 systemd / openrc 两种 init 系统
 - **注释**：使用中文（简体）
+- **提交信息**：遵循 [SiiWay Git 提交规范](https://siiway.org/zh/dev/git)，类型 `feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert`，**提交信息使用英文**
+- **Git 模板**：本地提交参考 `.gitmessage`，使用 `git config commit.template .gitmessage` 启用
 
 ## 完成工作后
 
